@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Noah Greifer">
-<meta name="dcterms.date" content="2026-12-03">
+<meta name="dcterms.date" content="2026-12-05">
 
 <title>Matching and Weighting for Causal Inference: A Primer and Tutorial</title>
 <style>
@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3b974de376a572861d12dcf62384e107.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ee8e62f08a47f6d88903e124aba0c1a0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6ab13d759968bcbb8f6b2a1d4e1164c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-ee8e62f08a47f6d88903e124aba0c1a0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eb2f7d647a7d82fd2db024e12fa92eae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b6ff57d34bcf54b9cc9ae780f5488f9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-eb2f7d647a7d82fd2db024e12fa92eae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -482,7 +482,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 3, 2026</p>
+      <p class="date">December 5, 2026</p>
     </div>
   </div>
   
@@ -586,6 +586,17 @@ ul.task-list li input[type="checkbox"] {
     mark();
   });
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Inline code also marks filenames and commands. Only standalone product
+  // names use the software-name ink; linked names keep the inline-code color.
+  const tools = new Set(["Claude", "Claude Code", "Codex", "Git", "Python", "Quarto", "R",
+    "Word", "just", "pueue", "targets"]);
+  for (const code of document.querySelectorAll("#quarto-document-content code:not(a code, pre code)")) {
+    if (tools.has(code.textContent)) code.setAttribute("data-tool-name", "");
+  }
+});
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
