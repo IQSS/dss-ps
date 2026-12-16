@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Noah Greifer">
-<meta name="dcterms.date" content="2026-12-05">
+<meta name="dcterms.date" content="2026-12-16">
 
 <title>Matching and Weighting for Causal Inference: A Primer and Tutorial</title>
 <style>
@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3b974de376a572861d12dcf62384e107.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-eb2f7d647a7d82fd2db024e12fa92eae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b6ff57d34bcf54b9cc9ae780f5488f9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-eb2f7d647a7d82fd2db024e12fa92eae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-daaea3baa02bb323c455c5194319fd0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-51f966c5810f36efa0e95b2459b235a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-daaea3baa02bb323c455c5194319fd0a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,6 +81,49 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+(() => {
+  const tracker = document.querySelector("script[data-goatcounter]");
+  if (!tracker) return;
+  const site = new URL(tracker.dataset.goatcounter).hostname.split(".")[0];
+  const published = site === "stevenworthington"
+    ? ["https://stevenworthington.org", "https://www.stevenworthington.org"].includes(location.origin)
+    : location.origin === "https://iqss.github.io" && location.pathname.startsWith("/" + site + "/");
+  if (!published) return;
+
+  async function countNetwork() {
+    const counter = window.goatcounter;
+    try {
+      if (counter.no_onload || navigator.webdriver || counter.filter()) return;
+      const response = await fetch("https://dss-network-count.pages.dev/network", {
+        credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+      });
+      if (response.status !== 200) return;
+      const network = await response.text();
+      if (network !== "harvard" && network !== "other") return;
+      counter.count({
+        event: true, path: "network-" + network,
+        title: network === "harvard" ? "Harvard network" : "Other networks",
+        referrer: () => "",
+      });
+    } catch {
+      // A blocked or unavailable lookup leaves the ordinary page count intact.
+    }
+  }
+
+  function whenVisible() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", whenVisible);
+    countNetwork();
+  }
+  function ready() {
+    document.addEventListener("visibilitychange", whenVisible);
+    whenVisible();
+  }
+  if (window.goatcounter?.count) ready();
+  else tracker.addEventListener("load", ready, {once: true});
+})();
+</script>
 <meta name="theme-color" content="#3C72B4">
 <meta name="google-site-verification" content="yQHSXWQVwOPIg4wRh9A8zusoTpcfgW05SWdbVN0rF-s">
 <script data-goatcounter="https://dss-ps.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
@@ -482,7 +525,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 5, 2026</p>
+      <p class="date">December 16, 2026</p>
     </div>
   </div>
   
